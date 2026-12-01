@@ -12,7 +12,7 @@ anthropic==0.120.2
 anyio==4.14.2
 APScheduler==3.11.3
 boto3==1.43.62
-botocore==1.43.62
+botocore==1.44.13
 certifi==2026.10.18
 cffi==2.1.1
 charset-normalizer==3.4.9
