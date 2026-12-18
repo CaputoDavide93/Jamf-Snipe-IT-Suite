@@ -17,7 +17,13 @@ logger = logging.getLogger(__name__)
 
 _LOCK_PARAM = os.environ.get("MUTEX_LOCK_PARAM", "/jamf-snipeit-suite-prod/run-lock")
 _LOCK_TTL_MIN = 60  # Locks auto-expire after 60 minutes
-_LOCK_REFRESH_SEC = int(os.environ.get("MUTEX_LOCK_REFRESH_SEC", "300"))
+try:
+    _LOCK_REFRESH_SEC = int(os.environ.get("MUTEX_LOCK_REFRESH_SEC", "").strip() or "300")
+except ValueError:
+    raise ValueError(
+        "Environment variable MUTEX_LOCK_REFRESH_SEC must be a whole number of seconds, "
+        f"got {os.environ.get('MUTEX_LOCK_REFRESH_SEC')!r}"
+    ) from None
 
 
 class RunMutex:
@@ -65,8 +71,9 @@ class RunMutex:
                 if not self._holder_expired(now):
                     return False
                 # Stale lock: delete it and re-claim, still without Overwrite.
-                # If a competitor re-claims between the delete and our put we
-                # lose the race and back off, which is the safe direction.
+                # Known window (DECISION, see docs/operations.md): SSM has no
+                # conditional delete, so if two runs both judge the same lock
+                # stale, the slower one can delete the faster one's fresh claim.
                 try:
                     self._ssm.delete_parameter(Name=self.param_name)
                 except Exception:
