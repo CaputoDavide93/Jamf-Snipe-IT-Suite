@@ -5,7 +5,7 @@
 | [Setup](setup.md) | You want a first safe run, then Docker and AWS |
 | [How it works](how-it-works.md) | You want the lifecycle, the matching steps, the schedule and the safety guards |
 | [Modules](modules.md) | You want every command, what it does and its default cron |
-| [Operations](operations.md) | You run it in production: deploys, overrides, secrets, rollback |
+| [Operations](operations.md) | You run your own deployment: deploys, overrides, secrets, rollback |
 | [Troubleshooting](troubleshooting.md) | Something failed and you have a message |
 | [FAQ](faq.md) | You have a short question |
 

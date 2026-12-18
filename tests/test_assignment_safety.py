@@ -582,7 +582,7 @@ def test_loc_cleanup_dry_run_never_clears():
 
 
 # ---------------------------------------------------------------------------
-# Regressions from the 2026-08-03 production run
+# Regression tests for assignment safety
 # ---------------------------------------------------------------------------
 
 def test_missing_match_reason_never_authorises_reassignment():
@@ -664,7 +664,7 @@ def test_user_match_requests_extension_attributes_subset():
 
 def test_choose_model_id_prefers_live_snipe_model_name_match():
     """
-    On 2026-08-11, config/model_map.json was never shipped, so _choose_model_id
+    When config/model_map.json is not shipped, so _choose_model_id
     always fell through to model_fallback_id (id 40, "MacBook Pro 14-inch M4
     Pro") for every asset it auto-created, regardless of the device's real
     model. model_sync then silently corrected it hours later on the next run.

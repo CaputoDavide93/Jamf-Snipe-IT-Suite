@@ -97,10 +97,9 @@ resource "aws_iam_role_policy" "eventbridge_run_task" {
         Effect = "Allow"
         Action = "ecs:RunTask"
         # Wildcard revision, not aws_ecs_task_definition.app.arn (revision-pinned).
-        # On 2026-08-03/06 the task-def was bumped to rev 6 via direct AWS CLI
-        # calls (not `terraform apply`), so the revision-pinned policy went
-        # stale at rev 4 and every scheduled EventBridge trigger failed with
-        # AccessDenied for 8 days with zero tasks launched. A wildcard makes
+        # If the task-def is bumped via direct AWS CLI calls (not
+        # `terraform apply`), a revision-pinned policy goes stale and every
+        # scheduled EventBridge trigger fails with AccessDenied. A wildcard makes
         # the policy immune to task-def revision drift regardless of how the
         # revision was bumped.
         Resource = "${replace(aws_ecs_task_definition.app.arn, "/:\\d+$/", "")}:*"

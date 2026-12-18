@@ -15,7 +15,7 @@ This application handles credentials for multiple systems:
 
 **Local development:** `config/config.yaml` (gitignored, never committed)
 
-**Production (AWS Fargate):** AWS SSM Parameter Store SecureString, all paths under `/jamf-snipeit-suite-prod/*`. Values are:
+**AWS Fargate deployment:** AWS SSM Parameter Store SecureString, all paths under `/jamf-snipeit-suite-prod/*`. Values are:
 - Encrypted at rest with AWS KMS
 - Decrypted at container start via the ECS execution role
 - Never visible in the ECS task definition, AWS Console, or CloudTrail

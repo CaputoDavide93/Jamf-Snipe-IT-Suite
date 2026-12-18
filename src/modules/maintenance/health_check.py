@@ -353,10 +353,9 @@ class HealthCheckModule:
     def _load_azure_inactive(self) -> Set[str]:
         """
         Emails of users who have actually left, not everyone in the leavers
-        group. On 2026-08-03 this counted raw group membership, so staff
+        group. This once counted raw group membership, so staff
         still accountEnabled and serving notice (in the leavers group but not
-        yet gone) showed up as "Checked Out to disabled/leaver user" findings
-        — 10 of 12 on that scan. Leavers itself only tags a user [Disabled]
+        yet gone) showed up as "Checked Out to disabled/leaver user" findings Leavers itself only tags a user [Disabled]
         once _should_tag_disabled is true (accountEnabled is False, or the
         leave date has passed); mirror that same test here so both modules
         agree on who has actually left.

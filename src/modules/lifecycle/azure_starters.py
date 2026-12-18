@@ -98,7 +98,7 @@ class AzureStartersModule:
         snipe_users = self.snipe.get_all_users()
         logger.debug(f"   Found {len(snipe_users)} users in Snipe-IT")
 
-        # Fetch-integrity guard: an empty user list from a production
+        # Fetch-integrity guard: an empty user list from a working
         # Snipe-IT means the fetch failed or truncated. Without it every
         # starter would fall into _create_new_user and fire duplicate POSTs.
         if azure_users and not snipe_users:

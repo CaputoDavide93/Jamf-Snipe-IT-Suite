@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Pre-deploy gate: validate the code on the interpreter production actually
+# Pre-deploy gate: validate the code on the interpreter the image actually
 # uses, not the one that happens to be in your local venv.
 #
-# Why this exists: on 2026-08-03 a missing `from typing import Optional` in
+# Why this exists: a missing `from typing import Optional` in
 # infra/mutex.py passed a full local test run on Python 3.14 and then crashed
 # every container on import. Python 3.14 defers annotation evaluation
 # (PEP 649), so the bad annotation was never evaluated locally; the pinned
 # 3.12 runtime evaluates it eagerly and raised NameError. The image reached
-# ECR and a production run aborted before any module executed.
+# ECR and a run aborted before any module executed.
 #
 # Run this before `docker push`. It:
 #   1. builds the image,

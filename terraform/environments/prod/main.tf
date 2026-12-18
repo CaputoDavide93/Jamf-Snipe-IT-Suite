@@ -1,5 +1,5 @@
 # =============================================================================
-# Production Environment — Jamf-Snipe-IT Suite
+# Example environment (prod) — Jamf-Snipe-IT Suite
 # =============================================================================
 # ECS Fargate scheduled task that runs all sync modules daily.
 #
@@ -92,7 +92,7 @@ module "jamf_snipeit_suite" {
   rehire_detection_dry_run = var.rehire_detection_dry_run
   mark_contractors         = var.mark_contractors
 
-  # Optional production safety overrides, keyed by canonical module name.
+  # Optional safety overrides, keyed by canonical module name.
   module_enabled_overrides                = var.module_enabled_overrides
   module_dry_run_overrides                = var.module_dry_run_overrides
   ai_audit_allow_external_pii             = var.ai_audit_allow_external_pii
@@ -224,11 +224,10 @@ variable "module_enabled_overrides" {
 }
 
 variable "rehire_detection_dry_run" {
-  # Prod has run rehire detection live since task-def rev 6. The shared module
-  # defaults this to true (safe for new environments); prod must keep its
-  # codified live state or the next apply would silently revert to dry-run.
+  # The shared module defaults this to true (safe for new environments).
+  # Set it to false only after reviewing a dry-run's output.
   type    = bool
-  default = false
+  default = true
 }
 
 variable "mark_contractors" {

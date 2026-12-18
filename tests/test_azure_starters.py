@@ -1,7 +1,6 @@
 """Tests for AzureStartersModule — the module that creates real Snipe-IT
-login credentials for new starters. Previously untested (code review,
-2026-08-05): this is the one write path that generates and submits actual
-passwords, so it gets priority coverage first.
+login credentials for new starters. This is the one write path that generates and submits actual
+passwords, so it gets priority coverage.
 """
 import sys
 import string

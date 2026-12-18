@@ -106,7 +106,7 @@ class RehireDetectionModule:
         # ---- Load data ------------------------------------------------
         snipe_users = self.snipe.get_all_users()
         if not snipe_users:
-            # Fetch-integrity guard: production Snipe-IT is never empty.
+            # Fetch-integrity guard: a working Snipe-IT is never empty.
             logger.error("Snipe-IT returned 0 users — aborting (fetch likely failed)")
             results["errors"].append("Snipe-IT user fetch returned 0 users — aborted")
             return results

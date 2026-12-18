@@ -193,10 +193,10 @@ def test_health_jamf_index_reports_partial_fetch_failures():
 
 def test_azure_inactive_excludes_staff_serving_notice():
     """
-    On 2026-08-03 this counted raw leavers/disabled group membership, so
+    This once counted raw leavers/disabled group membership, so
     staff still accountEnabled and serving notice (in the leavers group but
     not yet gone) were reported as "Checked Out to disabled/leaver user"
-    findings — 10 of 12 that day were false positives. Must agree with
+    findings — mostly false positives. Must agree with
     Leavers' own _should_tag_disabled test: accountEnabled False, or the
     leave date has passed.
     """

@@ -1,7 +1,7 @@
 """
-Warn when the local interpreter differs from the one production pins.
+Warn when the local interpreter differs from the one the image pins.
 
-On 2026-08-03 a missing `from typing import Optional` passed a full local run
+A missing `from typing import Optional` passed a full local run
 on Python 3.14 and then crashed every container. Python 3.14 defers annotation
 evaluation (PEP 649); the pinned 3.12 runtime evaluates eagerly and raised
 NameError at import. A green local suite is not evidence the image will boot.

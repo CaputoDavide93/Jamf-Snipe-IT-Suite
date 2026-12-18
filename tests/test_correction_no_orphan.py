@@ -4,8 +4,7 @@ Correction must never strand an asset unassigned.
 Snipe-IT only permits checkout to a status label flagged deployable. Correction
 validates Pending assets whose owner is inactive, and Pending is not
 deployable, so checking in first made the asset un-assignable — and the
-rollback checkout failed for the same reason. On 2026-08-03 that left assets
-2168 and 2193 unassigned in production.
+rollback checkout failed for the same reason. That left assets unassigned.
 """
 import sys
 from pathlib import Path
@@ -83,7 +82,7 @@ def test_status_is_made_deployable_before_the_assignment_is_broken():
 
 
 def test_pending_asset_cannot_be_checked_out_without_a_status_change():
-    """Reproduces the production failure when check-in precedes the fix."""
+    """Reproduces the failure when check-in precedes the fix."""
     snipe = FakeSnipe(status_id=PENDING)
     snipe.checkin_asset(1)
     assert snipe.checkout_asset(1, 1236) is False   # original checkout
