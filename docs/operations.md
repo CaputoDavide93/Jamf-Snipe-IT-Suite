@@ -175,7 +175,7 @@ module_dry_run_overrides = {
 ```
 
 Canonical names use underscores. Terraform converts these to
-`MODULE_<NAME>_ENABLED` and `MODULE_<NAME>_DRY_RUN` task environment variables.
+`MODULE_<NAME>_ENABLED` and `MODULE_<NAME>_DRY_RUN` task environment variables. [`.env.example`](../.env.example) lists every variable the code reads, including `LOG_JSON`, `MUTEX_LOCK_PARAM`, `MUTEX_LOCK_REFRESH_SEC`, `AI_MODEL_ID`, `AI_RESOLVER_MODEL_ID` and `AI_CACHE_PATH`; a test keeps it in step with the code.
 
 ### Viewing logs
 
@@ -277,6 +277,7 @@ right CLI subcommand or `run-group`.
 
 **Scheduling safety**
 - Each run grabs a mutex in SSM and refreshes it periodically so long runs stay protected. Missing credentials, IAM denial, or SSM failure aborts the run.
+- Known limit: SSM has no conditional delete, so when two runs both find the same lock expired, the slower one can delete the faster one's fresh claim and both proceed. Locks expire after 60 minutes and are refreshed every few minutes, so this needs a crashed holder and two runs starting within moments of each other. Closing it needs a different lock store (for example a DynamoDB conditional write). Open decision.
 - The startup/run-once chain checks Snipe-IT, Jamf, and Azure before constructing modules. Any failed critical probe blocks the chain and returns a failed task status.
 - Local development without AWS must opt out explicitly with `MUTEX_DISABLED=true`; never set this in ECS.
 - APScheduler jobs have a small random `jitter` (default 180s) to avoid hitting APIs in a single burst when multiple jobs are adjacent.
