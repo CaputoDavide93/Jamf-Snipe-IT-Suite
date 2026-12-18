@@ -31,3 +31,14 @@ def test_rehire_dry_run_supports_legacy_and_generic_environment_names(monkeypatc
     monkeypatch.setenv("MODULE_REHIRE_DETECTION_DRY_RUN", "true")
     modules = Config._build_from_env()["modules"]
     assert modules["rehire_detection"]["dry_run"] is True
+
+def test_bad_integer_names_the_variable(monkeypatch):
+    import pytest
+    monkeypatch.setenv("SNIPEIT_COMPANY_ID", "abc")
+    with pytest.raises(ValueError, match="SNIPEIT_COMPANY_ID"):
+        Config._build_from_env()
+
+
+def test_empty_integer_falls_back_to_default(monkeypatch):
+    monkeypatch.setenv("SNIPEIT_COMPANY_ID", "")
+    assert Config._build_from_env()["snipeit"]["company_id"] == 1

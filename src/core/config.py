@@ -226,6 +226,24 @@ class Config:
         def _env(name: str, default: str = "") -> str:
             return os.environ.get(name, default)
 
+        def _env_int(name: str, default: str) -> int:
+            raw = _env(name, default).strip() or default
+            try:
+                return int(raw)
+            except ValueError:
+                raise ValueError(
+                    f"Environment variable {name} must be a whole number, got {raw!r}"
+                ) from None
+
+        def _env_float(name: str, default: str) -> float:
+            raw = _env(name, default).strip() or default
+            try:
+                return float(raw)
+            except ValueError:
+                raise ValueError(
+                    f"Environment variable {name} must be a number, got {raw!r}"
+                ) from None
+
         def _env_bool(name: str, default: bool) -> bool:
             value = _env(name)
             if not value:
@@ -252,12 +270,12 @@ class Config:
             "snipeit": {
                 "base_url": _env("SNIPEIT_BASE_URL"),
                 "api_token": _env("SNIPEIT_API_TOKEN"),
-                "status_deployed_id": int(_env("SNIPEIT_STATUS_DEPLOYED_ID", "1")),
-                "status_pending_id": int(_env("SNIPEIT_STATUS_PENDING_ID", "8")),
-                "status_checkedout_id": int(_env("SNIPEIT_STATUS_CHECKEDOUT_ID", "2")),
-                "model_fallback_id": int(_env("SNIPEIT_MODEL_FALLBACK_ID", "40")),
-                "company_id": int(_env("SNIPEIT_COMPANY_ID", "1")),
-                "location_id": int(_env("SNIPEIT_LOCATION_ID", "0")),
+                "status_deployed_id": _env_int("SNIPEIT_STATUS_DEPLOYED_ID", "1"),
+                "status_pending_id": _env_int("SNIPEIT_STATUS_PENDING_ID", "8"),
+                "status_checkedout_id": _env_int("SNIPEIT_STATUS_CHECKEDOUT_ID", "2"),
+                "model_fallback_id": _env_int("SNIPEIT_MODEL_FALLBACK_ID", "40"),
+                "company_id": _env_int("SNIPEIT_COMPANY_ID", "1"),
+                "location_id": _env_int("SNIPEIT_LOCATION_ID", "0"),
             },
             "azure": {
                 "tenant_id": _env("AZURE_TENANT_ID"),
@@ -306,13 +324,13 @@ class Config:
             "modules": {
                 "model_sync": {
                     **_module_controls("model_sync"),
-                    "default_category_id": int(_env("MODEL_SYNC_CATEGORY_ID", "2")),
+                    "default_category_id": _env_int("MODEL_SYNC_CATEGORY_ID", "2"),
                     "auto_create_models": True,
                     "auto_create_manufacturers": True,
                 },
                 "peripherals_sync": {
                     **_module_controls("peripherals_sync"),
-                    "accessory_category_id": int(_env("PERIPHERALS_CATEGORY_ID", "4")),
+                    "accessory_category_id": _env_int("PERIPHERALS_CATEGORY_ID", "4"),
                     "equipment_mapping_file": "config/equipment_mapping.json",
                 },
                 # Safety latch: dry_run defaults true, so rehire detection makes
@@ -348,9 +366,9 @@ class Config:
                 "reconciliation": _module_controls("reconciliation"),
                 "health_check": {
                     **_module_controls("health_check"),
-                    "max_workers": int(_env("HEALTH_CHECK_MAX_WORKERS", "8")),
-                    "scan_error_ratio_threshold": float(
-                        _env("HEALTH_CHECK_SCAN_ERROR_RATIO_THRESHOLD", "0.1")
+                    "max_workers": _env_int("HEALTH_CHECK_MAX_WORKERS", "8"),
+                    "scan_error_ratio_threshold": _env_float(
+                        "HEALTH_CHECK_SCAN_ERROR_RATIO_THRESHOLD", "0.1"
                     ),
                 },
                 "pending_reconciliation": _module_controls("pending_reconciliation"),
