@@ -81,6 +81,8 @@ class WakeUpModule:
             if comp_id:
                 computer_ids.append(int(comp_id))
         
+        # A group can list a computer once per membership record; send once
+        computer_ids = list(dict.fromkeys(computer_ids))
         return self._send_wake_commands(computer_ids, dry_run)
     
     def wake_serial(
@@ -132,11 +134,16 @@ class WakeUpModule:
         
         computer_ids = []
         not_found = []
+        seen = set()
         
         for serial in serial_numbers:
             serial = serial.strip()
             if not serial or serial.startswith("#"):
                 continue
+            # One wake-up per Mac: a repeated serial (any case) is looked up once
+            if serial.casefold() in seen:
+                continue
+            seen.add(serial.casefold())
             
             computer = self.jamf.get_computer_by_serial(serial)
             if computer:

@@ -46,4 +46,4 @@ Set their Snipe-IT `Username` to their full email address and add that address t
 
 ## How do I wake Macs that stopped checking in?
 
-Use the manual-only `wakeup` command, which sends redeploy commands to a Jamf smart group: `python src/main.py wakeup --group <id>` (or `--serial`, or `--file`). Add `--dry-run` first.
+Use the manual-only `wakeup` command, which sends redeploy commands to a Jamf smart group: `python src/main.py wakeup --group <id>` (or `--serial`, or `--file`). Add `--dry-run` first. If you do not run the suite and only need this, the standalone [Jamf-WakeUp-Call](https://github.com/CaputoDavide93/Jamf-WakeUp-Call) repo is a lighter option.

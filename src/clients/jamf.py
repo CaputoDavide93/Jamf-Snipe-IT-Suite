@@ -7,6 +7,7 @@ import re
 import threading
 import time
 import requests
+from urllib.parse import quote
 from typing import Any, Dict, List, Optional
 from requests.adapters import HTTPAdapter, Retry
 from xml.sax.saxutils import escape as xml_escape
@@ -219,6 +220,12 @@ class JamfClient:
             content_type = "application/xml" if xml_data else "application/json"
             headers = self._get_headers(content_type)
         
+        # A POST (the wake-up redeploy) may have been queued by Jamf even when the
+        # reply is lost or is a 5xx: re-sending could queue the command twice.
+        # Throttling (429) and an expired token (401) mean it was not processed,
+        # so those still retry.
+        may_resend = method.upper() != "POST"
+        
         for attempt in range(1, self.max_retries + 1):
             try:
                 response = self.session.request(
@@ -266,7 +273,7 @@ class JamfClient:
                 # or when the device is actively checking in
                 if response.status_code == 409:
                     logger.debug(f"409 Conflict for {url}: {response.text[:100] if response.text else ''}")
-                    if attempt < self.max_retries:
+                    if attempt < self.max_retries and may_resend:
                         # Use jitter to avoid thundering herd - random delay 1-5 seconds
                         import random
                         jitter = random.uniform(1, 5)
@@ -289,7 +296,7 @@ class JamfClient:
                 
             except requests.exceptions.RequestException as e:
                 logger.error(f"Request error ({url}): {e}")
-                if attempt < self.max_retries:
+                if attempt < self.max_retries and may_resend:
                     delay = self.retry_delay * (2 ** (attempt - 1))
                     logger.debug(f"Retrying in {delay}s...")
                     time.sleep(delay)
@@ -364,7 +371,7 @@ class JamfClient:
         """
         logger.debug(f"Looking up computer by serial: {serial_number}")
         
-        endpoint = f"/JSSResource/computers/serialnumber/{serial_number}"
+        endpoint = f"/JSSResource/computers/serialnumber/{quote(str(serial_number), safe='')}"
         response = self._request("GET", endpoint)
         
         if not response:
@@ -383,7 +390,7 @@ class JamfClient:
         Returns:
             Smart group data dictionary
         """
-        endpoint = f"/JSSResource/computergroups/name/{group_name}"
+        endpoint = f"/JSSResource/computergroups/name/{quote(str(group_name), safe='')}"
         response = self._request("GET", endpoint)
         
         if not response:
@@ -421,7 +428,7 @@ class JamfClient:
         """
         logger.debug(f"Fetching dynamic group: {group_id}")
         
-        response = self._request("GET", f"/JSSResource/computergroups/id/{group_id}")
+        response = self._request("GET", f"/JSSResource/computergroups/id/{quote(str(group_id), safe='')}")
         if not response:
             return []
         

@@ -10,8 +10,10 @@ You need Python 3.12 or newer (or Docker), a Jamf Pro account that can read comp
 git clone https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite.git
 cd Jamf-Snipe-IT-Suite
 python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.lock.txt
 ```
+
+The lockfile is the tested set; `requirements.txt` holds the loose ranges it is compiled from. To try the tool before you have any credentials, run `make venv && make demo`: it starts local mocks of Jamf Pro and Snipe-IT with made-up Macs and runs `model-sync --check-only` and `--dry-run` against them.
 
 ## 2. Add your credentials
 
