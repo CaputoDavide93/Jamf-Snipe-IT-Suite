@@ -23,6 +23,8 @@ People join, leave, change surname, move from contract to permanent, and sometim
 
 Jamf-Snipe-IT Suite runs those checks for you. Each job reads the systems, decides what is out of step, and either fixes it or, when a person should decide, posts it to Slack. Every command that changes data has `--dry-run`.
 
+This is a self-hosted, reusable project: nothing here is a running service. You bring your own Jamf Pro, Snipe-IT, Azure AD, HiBob and Slack tenants, fill in `config/config.yaml` or `.env` (see `.env.example`), and deploy it yourself with Docker or the Terraform in `terraform/`.
+
 | | Jamf-Snipe-IT Suite | Doing it by hand | A one-off script per system |
 |---|---|---|---|
 | New starters in Snipe-IT | Created from an Azure AD group on a schedule | Typed in | Only if you write the loop |
@@ -33,7 +35,7 @@ Jamf-Snipe-IT Suite runs those checks for you. Each job reads the systems, decid
 | Preview a change | `--dry-run` on every command that changes data | n/a | Only if you write it |
 | HR system | Read-only, never written | n/a | Up to you |
 
-The trade-off: it assumes your stack is exactly Jamf Pro, Snipe-IT, Azure AD and HiBob (the HiBob modules are optional), and the production path assumes AWS. It does not guess about people: ambiguous cases wait in Slack for you.
+The trade-off: it assumes your stack is exactly Jamf Pro, Snipe-IT, Azure AD and HiBob (the HiBob modules are optional), and the reference deployment is AWS Fargate, which you deploy and run yourself. It does not guess about people: ambiguous cases wait in Slack for you.
 
 ---
 
@@ -151,7 +153,7 @@ Jamf-Snipe-IT-Suite/
 | [Setup](docs/setup.md) | Clone to first safe run, then Docker and AWS |
 | [How it works](docs/how-it-works.md) | Lifecycle, matching, schedule, safety guards, configuration |
 | [Modules](docs/modules.md) | Every command and its default cron |
-| [Operations](docs/operations.md) | Production runbook: deploys, overrides, secrets, rollback |
+| [Operations](docs/operations.md) | Runbook for your own deployment: deploys, overrides, secrets, rollback |
 | [Troubleshooting](docs/troubleshooting.md) | Symptoms and fixes |
 | [FAQ](docs/faq.md) | Short answers |
 

@@ -23,7 +23,7 @@ Key facts:
 - [Setup](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/setup.md): clone to first safe run, then Docker and AWS
 - [How it works](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/how-it-works.md): lifecycle, matching steps, schedule, safety guards, configuration layers
 - [Modules](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/modules.md): every command and its default schedule
-- [Operations](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/operations.md): production runbook
+- [Operations](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/operations.md): runbook for a self-hosted deployment
 - [FAQ](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/faq.md): short answers
 - [Troubleshooting](https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite/blob/main/docs/troubleshooting.md): symptoms and fixes
 

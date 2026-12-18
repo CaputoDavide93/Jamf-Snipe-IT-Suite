@@ -1,6 +1,6 @@
 # Operations Guide
 
-Day-to-day tasks for running the Jamf-Snipe-IT Suite in production.
+Day-to-day tasks for running the Jamf-Snipe-IT Suite as a self-hosted deployment.
 
 ## Placeholders in this guide
 

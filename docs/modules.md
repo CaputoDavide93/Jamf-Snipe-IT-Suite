@@ -75,7 +75,7 @@ The table below is generated from `src/main.py` and `src/docker_scheduler.py` by
 | `monthly-digest` | Reachable via `run-group` only | — |
 <!-- /AUTOGEN:modules -->
 
-The **Scheduler default** column is the built-in cron each job falls back to in the container scheduler (`src/docker_scheduler.py`). `jobs:` entries in `config.yaml` override it, and in production the EventBridge rules in `terraform/` set the timing.
+The **Scheduler default** column is the built-in cron each job falls back to in the container scheduler (`src/docker_scheduler.py`). `jobs:` entries in `config.yaml` override it, and in the AWS deployment the EventBridge rules in `terraform/` set the timing.
 
 ## Weekly schedule
 

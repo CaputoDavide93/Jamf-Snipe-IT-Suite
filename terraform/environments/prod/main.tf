@@ -1,5 +1,5 @@
 # =============================================================================
-# Production Environment — Jamf-Snipe-IT Suite
+# Example environment (prod) — Jamf-Snipe-IT Suite
 # =============================================================================
 # ECS Fargate scheduled task that runs all sync modules daily.
 #
@@ -227,7 +227,7 @@ variable "rehire_detection_dry_run" {
   # The shared module defaults this to true (safe for new environments).
   # Set it to false only after reviewing a dry-run's output.
   type    = bool
-  default = false
+  default = true
 }
 
 variable "mark_contractors" {
