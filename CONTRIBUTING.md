@@ -17,6 +17,7 @@ Remove tokens, passwords, tenant URLs, serial numbers and user names before you 
 ```bash
 git clone https://github.com/<your-fork>/Jamf-Snipe-IT-Suite.git && cd Jamf-Snipe-IT-Suite
 make venv     # .venv from requirements.lock.txt, plus pytest and ruff
+make demo     # try the CLI against local mocks, no tenants
 make check    # ruff, pytest, the generated command table, diagrams, icon
 ```
 

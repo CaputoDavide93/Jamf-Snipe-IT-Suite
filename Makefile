@@ -1,7 +1,7 @@
 # One entry point for the checks CI runs. `make check` before every push.
 PYTHON := .venv/bin/python
 
-.PHONY: venv test lint inventory diagram check screenshots social-preview
+.PHONY: venv test lint inventory diagram check demo screenshots social-preview
 
 venv: ## Project environment: locked dependencies, pytest and ruff
 	python3 -m venv .venv
@@ -24,6 +24,9 @@ check: lint test ## Everything CI checks, apart from Terraform
 	python3 tools/gen_modules_doc.py --check
 	python3 tools/gen_diagram.py --check
 	sh tools/brand/check-icon.sh
+
+demo: venv ## Try it with no tenants: model-sync against local mocks with made-up Macs
+	$(PYTHON) tools/demo.py
 
 screenshots: venv ## Retake docs/assets/screenshots/ against the demo mock (not CI)
 	test -x .venv-screenshots/bin/python || ( \

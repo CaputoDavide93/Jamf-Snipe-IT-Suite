@@ -1,12 +1,13 @@
 # Agent instructions
 
-Jamf-Snipe-IT-Suite keeps Jamf Pro, Snipe-IT, Azure AD and HiBob consistent: starters, leavers, rehires, Mac-to-owner matching, with `--dry-run` on every command that writes. It runs from a terminal, in Docker or on AWS Fargate. It also contains the `wakeup` module that replaced the Jamf-WakeUp-Call repo.
+Jamf-Snipe-IT-Suite keeps Jamf Pro, Snipe-IT, Azure AD and HiBob consistent: starters, leavers, rehires, Mac-to-owner matching, with `--dry-run` on every command that writes. It runs from a terminal, in Docker or on AWS Fargate. It also contains a `wakeup` module; the standalone [Jamf-WakeUp-Call](https://github.com/CaputoDavide93/Jamf-WakeUp-Call) repo does the same job as one small command and is maintained too.
 
 ## Commands
 
 ```bash
 make venv                                 # .venv from requirements.lock.txt, plus pytest and ruff
 make check                                # what CI runs: ruff, pytest, inventory, diagram, icon checks
+make demo                                 # model-sync against local mocks, no tenants (tools/demo.py)
 make inventory                            # regenerate the command table in docs/modules.md
 make diagram                              # redraw docs/assets/*.svg after editing tools/gen_diagram.py
 python src/main.py --help                 # CLI, run from the repo root
@@ -29,7 +30,7 @@ Run `make check` before and after every change; anything green before stays gree
 | `config/` | `config.example.yaml`, `equipment_mapping.json` |
 | `terraform/` | ECS, ECR, EventBridge, SSM, IAM, alerts |
 | `scripts/` | `deploy.sh`, `verify-image.sh`, `docker-entrypoint.sh` (touch live systems) |
-| `tools/` | Generators: `gen_diagram.py`, `gen_modules_doc.py`, `brand/`, `screenshots/` |
+| `tools/` | Generators: `gen_diagram.py`, `gen_modules_doc.py`, `demo.py`, `brand/`, `screenshots/` |
 | `tests/` | pytest; every external service is mocked |
 | `docs/` | Index in `docs/README.md`; `docs/modules.md` has a generated table |
 

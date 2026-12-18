@@ -47,8 +47,10 @@ You need Python 3.12 or newer (or Docker), a Jamf Pro account that can read comp
 
    ```bash
    git clone https://github.com/CaputoDavide93/Jamf-Snipe-IT-Suite.git && cd Jamf-Snipe-IT-Suite
-   python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+   python3 -m venv venv && source venv/bin/activate && pip install -r requirements.lock.txt
    ```
+
+   No tenants yet? `make venv && make demo` runs `model-sync` against local mocks with made-up Macs: no credentials, nothing leaves your machine, nothing is changed.
 
 2. **Add credentials.** Copy `config/config.example.yaml` to `config/config.yaml` and fill in the `jamf` and `snipeit` sections. The file is gitignored.
 
@@ -65,6 +67,17 @@ You need Python 3.12 or newer (or Docker), a Jamf Pro account that can read comp
 </picture>
 
 *Output of `python src/main.py model-sync --dry-run` against a local mock with demo data.* Next: [the full setup](docs/setup.md), including Docker and AWS Fargate.
+
+---
+
+## 🧭 When to use this, and when not to
+
+| Use it when | Use something else when |
+|---|---|
+| You run Jamf Pro and Snipe-IT and want Mac ownership, starters, leavers and rehires kept in step on a schedule | You only need to wake a few Macs once: the standalone [Jamf-WakeUp-Call](https://github.com/CaputoDavide93/Jamf-WakeUp-Call) is a single small command with two dependencies. The suite has the same `wakeup` module, but needs its configuration around it |
+| Azure AD is your identity source (HiBob is optional) | Your identity or HR system is something else: the matching and lifecycle modules assume Azure AD, and there is no plug-in layer |
+| You are happy to deploy and run it yourself (Docker, or Terraform on AWS Fargate) | You want a hosted service or a one-click install: nothing here is a running service |
+| You want a person to decide the ambiguous cases, through Slack | You want fully automatic decisions with no review: ambiguous matches and rehires are deliberately queued for a person |
 
 ---
 
@@ -135,14 +148,14 @@ Jamf-Snipe-IT-Suite/
 ├── config/                 # 📝 config.example.yaml, equipment mapping
 ├── terraform/              # ☁️ ECS, ECR, EventBridge, SSM, IAM, failure alerts
 ├── tests/                  # 🧪 pytest suite
-├── tools/                  # 🤖 gen_diagram.py, gen_modules_doc.py, brand/, screenshots/
+├── tools/                  # 🤖 gen_diagram.py, gen_modules_doc.py, demo.py, brand/, screenshots/
 ├── docs/                   # 📚 setup, how it works, modules, operations, FAQ, assets/
 ├── scripts/                # 🚀 deploy.sh, verify-image.sh, docker-entrypoint.sh
 ├── llms.txt                # 🤖 Plain-text summary for AI assistants
 └── Makefile                # ✅ check, screenshots, social-preview
 ```
 
-`make check` runs the same checks as CI (ruff, pytest, generated docs and diagrams, icon). Terraform checks run in CI only.
+`make demo` is the no-tenant try-out. `make check` runs the same checks as CI (ruff, pytest, generated docs and diagrams, icon). Terraform checks run in CI only.
 
 ---
 
