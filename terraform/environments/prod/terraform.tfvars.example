@@ -1,5 +1,5 @@
 # =============================================================================
-# Jamf-Snipe-IT Suite — Production Variables
+# Jamf-Snipe-IT Suite — Example Variables
 # =============================================================================
 # Copy this file to terraform.tfvars and fill in your values.
 # NEVER commit terraform.tfvars to version control!
@@ -48,7 +48,7 @@ ai_api_key = ""
 # -- Per-module safety controls (optional) --
 # Rehire restoration is read-only until explicitly set to false. Start at
 # true and flip it only after reviewing a dry-run's output.
-rehire_detection_dry_run = false
+rehire_detection_dry_run = true
 mark_contractors         = true
 
 # module_enabled_overrides = {

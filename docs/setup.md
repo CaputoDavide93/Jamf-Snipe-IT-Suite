@@ -63,7 +63,7 @@ This starts the scheduler with a `/healthz` liveness endpoint on port 8080. `./c
 
 ## 6. Deploy to AWS Fargate
 
-Production runs as five EventBridge rules that start one Fargate task. The infrastructure is in `terraform/`.
+The AWS deployment runs as five EventBridge rules that start one Fargate task. The infrastructure is in `terraform/`.
 
 1. Copy `terraform/environments/prod/terraform.tfvars.example` to `terraform.tfvars` and `backend.hcl.example` to `backend.hcl`, then fill them in. Both real files are gitignored.
 2. Run `./scripts/deploy.sh`. It runs the Terraform plan and apply, then builds and pushes `:latest` and a `:base` tag to ECR.

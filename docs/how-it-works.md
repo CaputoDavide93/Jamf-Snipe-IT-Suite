@@ -1,6 +1,6 @@
 # How it works
 
-The suite is one Python program with one command per job (`python src/main.py <command>`). In production, five EventBridge rules start the same ECS Fargate task, and the command each rule passes decides which jobs run. Locally, the same commands run from a terminal, or on a timer through the container scheduler.
+The suite is one Python program with one command per job (`python src/main.py <command>`). In the AWS deployment, five EventBridge rules start the same ECS Fargate task, and the command each rule passes decides which jobs run. Locally, the same commands run from a terminal, or on a timer through the container scheduler.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
