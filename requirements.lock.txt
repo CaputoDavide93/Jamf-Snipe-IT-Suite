@@ -7,7 +7,7 @@
 # propcache, yarl) plus orphaned packaging removed 2026-09-25 with the dead async clients;
 # set verified with: uv pip compile requirements.txt -c <previous lock>
 
-annotated-types==0.8.0
+annotated-types==0.9.0
 anthropic==0.120.2
 anyio==4.16.0
 APScheduler==3.11.3
